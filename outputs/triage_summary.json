@@ -1,0 +1,15 @@
+{
+  "tokens": 12520,
+  "redactions": {
+    "email": 55,
+    "phone": 91,
+    "order_id": 132
+  },
+  "status_counts": {
+    "classified_json": 135,
+    "classified_keyword": 12,
+    "flagged_invalid_output": 9,
+    "skipped_empty": 4,
+    "flagged_long": 4
+  }
+}
