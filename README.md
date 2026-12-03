@@ -35,11 +35,26 @@ If PowerShell blocks virtual-environment activation, follow your organization's 
 
 To run the notebook, open `notebooks/Customer_Intelligence_Support_Copilot.ipynb` and execute its cells from top to bottom after completing setup.
 
+### Expected generated artifacts
+
+After a successful run, the workflow should create or update artifacts such as:
+
+- `outputs/customer_segments.csv`
+- `outputs/lapse_model.joblib`
+- `outputs/lapse_model_metrics.json`
+- `outputs/retention_list.csv`
+- `outputs/triage_results.csv` and `outputs/triage_summary.json`
+- `outputs/policy_eval_results.csv`
+- `outputs/agent_scenario_results.json`
+
+Generated artifacts should be inspected and compared with the exact Required Repository Contents and numeric checkpoints in the supplied capstone brief before submission. Do not assume that these examples replace the rubric's required filenames.
+
 ### Reproducibility notes
 
 - `generate_data.py` creates deterministic synthetic source data using a fixed random seed.
-- `run_project.py` runs the main pipeline stages in order.
+- `run_project.py` runs the four capstone parts in order and saves evaluation outputs.
 - Generated files are written under `data/clean/`, `outputs/`, and `state/` as applicable.
+- A GitHub Actions smoke test is configured in `.github/workflows/project-smoke-test.yml`; check the Actions tab after a push to see whether the run passes.
 - Review the console output and generated artifacts after each run. Do not treat a successful process exit alone as proof that every assignment checkpoint has passed.
 - Do not commit secrets, real customer information, or a local virtual environment.
 
