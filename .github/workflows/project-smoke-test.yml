@@ -1,0 +1,51 @@
+name: Project smoke test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  run-project:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Generate synthetic data
+        run: python generate_data.py
+
+      - name: Run end-to-end project
+        run: python run_project.py
+
+      - name: Verify key outputs
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          required = [
+              "outputs/customer_segments.csv",
+              "outputs/lapse_model.joblib",
+              "outputs/lapse_model_metrics.json",
+              "outputs/triage_results.csv",
+              "outputs/triage_summary.json",
+              "outputs/policy_eval_results.csv",
+              "outputs/agent_scenario_results.json",
+          ]
+          missing = [path for path in required if not Path(path).is_file()]
+          if missing:
+              raise SystemExit("Missing expected output(s): " + ", ".join(missing))
+          print("All key output files were created.")
+          PY
